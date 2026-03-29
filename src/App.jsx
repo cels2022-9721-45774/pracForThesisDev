@@ -1,3 +1,6 @@
+// Add this import at the very top of your App.jsx file
+import './App.css';
+
 import { useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
@@ -50,35 +53,29 @@ export default function App() {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', fontFamily: 'sans-serif' }}>
-      <h1>Mini-GPT</h1>
+    <div className="chat-container">
+      <h1 className="chat-header">Mini-GPT</h1>
       
-      <div style={{ height: '400px', overflowY: 'auto', border: '1px solid #ccc', padding: '10px', marginBottom: '10px' }}>
+      <div className="message-window">
         {messages.map((msg) => (
-          <div key={msg.id} style={{ margin: '10px 0', textAlign: msg.role === 'user' ? 'right' : 'left' }}>
-            <span style={{ 
-              background: msg.role === 'user' ? '#007bff' : '#f1f1f1', 
-              color: msg.role === 'user' ? 'white' : 'black',
-              padding: '8px 12px', 
-              borderRadius: '15px', 
-              display: 'inline-block' 
-            }}>
+          <div key={msg.id} className={`message-wrapper ${msg.role}`}>
+            <div className={`message-bubble ${msg.role}`}>
               {msg.content}
-            </span>
+            </div>
           </div>
         ))}
-        {isTyping && <div style={{ color: '#888' }}>Bot is typing...</div>}
+        {isTyping && <div className="typing-indicator">Bot is typing...</div>}
       </div>
 
-      <form onSubmit={sendMessage} style={{ display: 'flex', gap: '10px' }}>
+      <form onSubmit={sendMessage} className="chat-form">
         <input 
           type="text" 
           value={input} 
           onChange={(e) => setInput(e.target.value)} 
           placeholder="Ask me anything..." 
-          style={{ flex: 1, padding: '10px' }}
+          className="chat-input"
         />
-        <button type="submit" disabled={isTyping} style={{ padding: '10px 20px' }}>
+        <button type="submit" disabled={isTyping} className="send-button">
           Send
         </button>
       </form>
